@@ -5,7 +5,7 @@ import "fmt"
 func main() {
 	var primogem int
 	var pity5, pity4 int
-	var totalPull, total5, total4, total3 int
+	var totalPull int
 	var rate5, roll float64
 	var jawab, buang string
 	var punyaYae bool
@@ -24,7 +24,7 @@ func main() {
 		}
 	}
 
-	seed := (73856093 + primogem*37) % 2147483648
+	seed := primogem % 1000
 
 	for primogem >= 1600 && lanjut {
 		primogem -= 1600
@@ -42,31 +42,29 @@ func main() {
 				rate5 = 0.6 + float64(pity5-73)*6.0
 			}
 
-			seed = (seed*1103515245 + 12345) % 2147483648
-			angka := (seed / 65536) % 32768
-			roll = (float64(angka) / 32768.0) * 100.0
+			seed = (seed*41 + 7) % 1000
+			roll = float64(seed) / 10.0
 
 			if pity5 >= 90 || roll < rate5 {
 				pity5 = 0
-				total5++
+
 				punyaYae = true
 				fmt.Printf("%d. BINTANG 5 - YAE MIKO \n", i)
 			} else if pity4 >= 10 || roll < rate5+5.1 {
 				pity4 = 0
-				total4++
+
 				nama := "Xiangling"
-				if angka%3 == 0 {
+				if seed%3 == 0 {
 					nama = "Bennett"
-				} else if angka%3 == 1 {
+				} else if seed%3 == 1 {
 					nama = "Xingqiu"
 				}
 				fmt.Printf("%d. Bintang 4 - %s\n", i, nama)
 			} else {
-				total3++
 				nama := "Lisa"
-				if angka%3 == 0 {
+				if seed%3 == 0 {
 					nama = "Amber"
-				} else if angka%3 == 1 {
+				} else if seed%3 == 1 {
 					nama = "Kaeya"
 				}
 				fmt.Printf("%d. Bintang 3 - %s\n", i, nama)
