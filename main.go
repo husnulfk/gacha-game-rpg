@@ -11,7 +11,7 @@ func main() {
 	var punyaYae bool
 	var lanjut bool = true
 
-	fmt.Println("Simulasi Gacha Genshin (Banner: Yae Miko)")
+	fmt.Println("Program Gacha Game RPG (Banner: Yae Miko)")
 
 	for primogem < 1600 {
 		fmt.Print("Masukkan Primogem (min 1600): ")
