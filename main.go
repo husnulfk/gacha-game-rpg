@@ -17,8 +17,6 @@ func main() {
 	fmt.Println("|                    *** YAE MIKO ***                      |")
 	fmt.Println("+==========================================================+")
 	fmt.Println("| Biaya 10x Wish : 1600 Primogem                           |")
-	fmt.Println("| Rate Bintang 5 : 0.6% (Soft Pity: 74 | Hard Pity: 90)    |")
-	fmt.Println("| Rate Bintang 4 : 5.1% (Garansi setiap 10 pull)           |")
 	fmt.Println("+----------------------------------------------------------+")
 	fmt.Println()
 
@@ -96,7 +94,6 @@ func main() {
 				i, totalPull, rarity, nama, rate5, pityTampil)
 		}
 
-		// Progress bar untuk Pity Bintang 5 (lebar 30 karakter)
 		terisi := (pity5 * 30) / 90
 		bar := ""
 		for b := 0; b < 30; b++ {
@@ -148,7 +145,6 @@ func main() {
 	fmt.Printf("| Bintang 5 (Yae)    : %-35d |\n", jumlahBintang5)
 	fmt.Printf("| Bintang 4          : %-35d |\n", jumlahBintang4)
 	fmt.Printf("| Bintang 3          : %-35d |\n", jumlahBintang3)
-	fmt.Printf("| Pity Terakhir      : 5* (%2d/90) | 4* (%2d/10)             |\n", pity5, pity4)
 	fmt.Println("+----------------------------------------------------------+")
 	fmt.Printf("| Status Akhir       : %-35s |\n", statusAkhir)
 	fmt.Println("+==========================================================+")
